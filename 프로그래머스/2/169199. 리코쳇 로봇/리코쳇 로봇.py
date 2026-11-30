@@ -1,40 +1,26 @@
 from collections import deque
 def solution(board):
-    n=len(board)
-    m=len(board[0])
-    cnt=0
-    
+    n,m = len(board),len(board[0])
+    dist=[[-1]*m for _ in range(n)]
     for i in range(n):
         for j in range(m):
             if board[i][j]=='R':
-                x,y=i,j
-    return bfs(x,y,n,m,board)
-
-
-def bfs(x,y,n,m,board):
-    #1.선언
-    dx=[0,0,1,-1]
-    dy=[1,-1,0,0]
-    visited=[[False]*m for _ in range(n)]
+                sx,sy=i,j
     
-    q=deque()
+    dist[sx][sy]=0
+    q=deque([(sx,sy)])
     
-    visited[x][y]=True
-    q.append((x,y,0))
-    
-    #2.bfs시작
     while(q):
-        cx,cy,cdist = q.popleft()
-        if board[cx][cy]=='G':
-            return cdist
-        for i in range(4):
-            nx,ny=cx,cy
-            while 0<=nx+dx[i]<n and 0<=ny+dy[i]<m and board[nx+dx[i]][ny+dy[i]]!='D':
-                nx+=dx[i]
-                ny+=dy[i]
-            if visited[nx][ny]==False:
-                visited[nx][ny]=True
-                q.append((nx,ny,cdist+1))
+        x, y = q.popleft()
+        if board[x][y]=='G':
+            return dist[x][y]
+        for dx,dy in ((1,0),(-1,0),(0,-1),(0,1)):
+            nx,ny=x,y
+            while 0<=nx+dx<n and 0<=ny+dy<m and board[nx+dx][ny+dy]!='D':
+                nx+=dx
+                ny+=dy
+            if dist[nx][ny]==-1:
+                dist[nx][ny]=dist[x][y]+1
+                q.append((nx,ny))
     
     return -1
-    
