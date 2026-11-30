@@ -1,12 +1,14 @@
 def solution(prices):
-    answer = []
-    
+    answer = [0] * len(prices)
+    st = []
     for i in range(len(prices)):
-        cnt=0
-        for j in range(i+1,len(prices)):
-            cnt+=1
-            if prices[i]>prices[j]:
-                break
-        answer.append(cnt)
-    
+        while st and prices[st[-1]] > prices[i]:
+            tmp = st.pop()
+            answer[tmp] = i - tmp
+        st.append(i)
+
+    while st:
+        tmp = st.pop()
+        answer[tmp] = i - tmp
+
     return answer
