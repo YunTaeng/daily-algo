@@ -1,7 +1,11 @@
 def solution(phone_book):
-    answer = True
-    phone_book.sort() 
-    for i in range(len(phone_book)-1):
-        if phone_book[i]==phone_book[i+1][:len(phone_book[i])]:
-            return False
+    s=set()
+    for a in phone_book:
+        s.add(a)
+        
+    for a in phone_book:
+        for i in range(1,len(a)):
+            x = a[:i]
+            if x in s:
+                return False
     return True
